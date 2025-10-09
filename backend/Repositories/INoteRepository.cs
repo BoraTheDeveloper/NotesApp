@@ -6,7 +6,14 @@ namespace NotesApi.Repositories
     {
         Task<Note?> GetByIdAsync(int id);
 
-        Task<List<Note>> GetAllByUserIdAsync(int userId);
+        // Returns notes for a user with optional search (title), sorting, and pagination
+        Task<List<Note>> GetAllByUserIdAsync(
+            int userId,
+            string? search = null,
+            string? sortBy = null,
+            string? order = null,
+            int? page = null,
+            int? pageSize = null);
 
         Task<int> CreateAsync(Note note);
 

@@ -54,13 +54,30 @@ public class NotesController : ControllerBase
 
 
     [HttpGet]
-    public async Task<IActionResult> GetAllNotes()
+    public async Task<IActionResult> GetAllNotes(
+        [FromQuery] string? search,
+        [FromQuery] string? sortBy,
+        [FromQuery] string? order,
+        [FromQuery] int? page,
+        [FromQuery] int? pageSize)
     {
         // Get userId from JWT claims
         var userId = GetCurrentUserId();
 
-        // Get all notes for the user
-        var notes = await _noteService.GetUserNotesAsync(userId);
+        // Normalize/validate incoming params
+        var q = string.IsNullOrWhiteSpace(search) ? null : search;
+        var s = sortBy?.ToLower() switch
+        {
+            "title" => "title",
+            "updatedat" => "updatedAt",
+            _ => "createdAt" // default
+        };
+        var dir = (order?.ToLower() == "asc") ? "asc" : "desc";
+        var p = (page.HasValue && page.Value > 0) ? page : null;
+        var ps = (pageSize.HasValue && pageSize.Value > 0) ? pageSize : null;
+
+        // Get notes with optional filtering, sorting and pagination.
+        var notes = await _noteService.GetUserNotesAsync(userId, q, s, dir, p, ps);
 
         // Return list of notes
         return Ok(notes);

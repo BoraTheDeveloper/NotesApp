@@ -64,7 +64,7 @@ public class AuthController : ControllerBase
         Response.Cookies.Append("token", token!, new CookieOptions
         {
             HttpOnly = true,
-            Secure = true, // Set to true in production (HTTPS)
+            Secure = false, // Set to true in production (HTTPS)
             SameSite = SameSiteMode.Strict,
             MaxAge = TimeSpan.FromHours(1)
         });

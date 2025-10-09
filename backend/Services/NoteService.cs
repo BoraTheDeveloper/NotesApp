@@ -37,10 +37,16 @@ public class NoteService : INoteService
         };
     }
 
-    public async Task<List<NoteListItemDto>> GetUserNotesAsync(int userId)
+    public async Task<List<NoteListItemDto>> GetUserNotesAsync(
+        int userId,
+        string? search = null,
+        string? sortBy = null,
+        string? order = null,
+        int? page = null,
+        int? pageSize = null)
     {
-        // Get all notes for the user from database
-        var notes = await _noteRepository.GetAllByUserIdAsync(userId);
+        // Fetch notes for the user with optional filtering/sorting/pagination
+        var notes = await _noteRepository.GetAllByUserIdAsync(userId, search, sortBy, order, page, pageSize);
 
         // Transform List<Note> to List<NoteListItemDto> using LINQ Select
         return notes.Select(note => new NoteListItemDto
