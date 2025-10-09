@@ -16,14 +16,18 @@ namespace NotesApi.Repositories
         public async Task<Note?> GetByIdAsync(int id)
         {
             using var connection = new SqlConnection(_connectionString);
-            var sql = "SELECT * FROM Notes WHERE Id = @Id";
+            var sql = @"SELECT Id, User_Id AS UserId, Title, Contents, 
+                        Created_At AS CreatedAt, Updated_At AS UpdatedAt 
+                        FROM Notes WHERE Id = @Id";
             return await connection.QuerySingleOrDefaultAsync<Note>(sql, new { Id = id });
         }
 
         public async Task<List<Note>> GetAllByUserIdAsync(int userId)
         {
             using var connection = new SqlConnection(_connectionString);
-            var sql = "SELECT * FROM Notes WHERE User_Id = @UserId";
+            var sql = @"SELECT Id, User_Id AS UserId, Title, Contents, 
+                        Created_At AS CreatedAt, Updated_At AS UpdatedAt 
+                        FROM Notes WHERE User_Id = @UserId";
 
             var notes = await connection.QueryAsync<Note>(sql, new { UserId = userId });
 

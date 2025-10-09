@@ -79,3 +79,4 @@ D:\source_codes\Projects\note_apps\backend\obj\Debug\net8.0\refint\NotesApi.dll
 D:\source_codes\Projects\note_apps\backend\obj\Debug\net8.0\NotesApi.pdb
 D:\source_codes\Projects\note_apps\backend\obj\Debug\net8.0\NotesApi.genruntimeconfig.cache
 D:\source_codes\Projects\note_apps\backend\obj\Debug\net8.0\ref\NotesApi.dll
+D:\source_codes\Projects\note_apps\backend\obj\Debug\net8.0\NotesApi.sourcelink.json
