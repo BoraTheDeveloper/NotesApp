@@ -5,3 +5,8 @@ dist/
 backend/bin/
 backend/obj/
 *.md
+
+# Environment variables with secrets
+.env
+.env.local
+.env.*.local

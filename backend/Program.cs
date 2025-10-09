@@ -5,6 +5,9 @@ using Microsoft.Data.SqlClient;
 using System.Text;
 using NotesApi.Repositories;
 using NotesApi.Services;
+using DotNetEnv;
+
+Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
