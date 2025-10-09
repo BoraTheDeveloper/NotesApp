@@ -90,16 +90,16 @@ public class NotesController : ControllerBase
         // Get userId from JWT claims
         var userId = GetCurrentUserId();
 
-        // 2. Call _noteService.GetNoteByIdAsync(id, userId)
+        // Call _noteService.GetNoteByIdAsync(id, userId)
         var note = await _noteService.GetNoteByIdAsync(id, userId);
 
-        // 3. If note is null (not found or doesn't belong to user), return NotFound() - 404
+        // If note is null (not found or doesn't belong to user), return NotFound() - 404
         if (note == null)
         {
             return NotFound(); // 404 Not Found
         }
 
-        // 4. Return Ok(note) - 200 OK
+        // Return Ok(note) - 200 OK
         return Ok(note);
     }
 
