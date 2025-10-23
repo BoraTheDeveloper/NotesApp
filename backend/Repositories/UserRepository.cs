@@ -6,8 +6,10 @@ namespace NotesApi.Repositories
 {
     public class UserRepository : IUserRepository
     {
-        private readonly string _connectionString;
+        // Connection string to the database
+        private readonly string _connectionString; // private
 
+        // Constructor to initialize the connection string
         public UserRepository(IConfiguration configuration)
         {
             _connectionString = configuration.GetConnectionString("DefaultConnection")!;

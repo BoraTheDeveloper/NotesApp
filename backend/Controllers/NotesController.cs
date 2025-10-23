@@ -85,7 +85,7 @@ public class NotesController : ControllerBase
 
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetNoteById(int id)
+    public async Task<IActionResult> GetNoteById([FromRoute] int id) // or just GetNoteById(int id)
     {
         // Get userId from JWT claims
         var userId = GetCurrentUserId();
@@ -105,7 +105,7 @@ public class NotesController : ControllerBase
 
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateNote(int id, [FromBody] UpdateNoteRequestDto request)
+    public async Task<IActionResult> UpdateNote([FromRoute] int id, [FromBody] UpdateNoteRequestDto request)
     {
         // Validate input (Data Annotations validation)
         if (!ModelState.IsValid)
@@ -130,7 +130,7 @@ public class NotesController : ControllerBase
 
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteNote(int id)
+    public async Task<IActionResult> DeleteNote([FromRoute] int id)
     {
         // Get userId from JWT claims
         var userId = GetCurrentUserId();

@@ -5,6 +5,7 @@ namespace NotesApi.Services;
 public interface INoteService
 {
     Task<NoteResponseDto> CreateNoteAsync(CreateNoteRequestDto request, int userId);
+
     // Optional search (title), sorting and pagination
     Task<List<NoteListItemDto>> GetUserNotesAsync(
         int userId,

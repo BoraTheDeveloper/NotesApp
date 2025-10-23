@@ -32,13 +32,14 @@ builder.Services.AddTransient<IDbConnection>(sp =>
 // Scoped = one instance per HTTP request
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<INoteRepository, NoteRepository>();
+builder.Services.AddScoped<ICommentRepository, CommentRepository>();
 
 // ============================================
 // 4. REGISTER SERVICES (Business Logic Layer)
 // ============================================
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<INoteService, NoteService>();
-
+builder.Services.AddScoped<ICommentService, CommentService>();
 // ============================================
 // 5. CONFIGURE JWT AUTHENTICATION
 // ============================================
